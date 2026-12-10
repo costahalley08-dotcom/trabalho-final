@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>CineByte - Venda de ingressos</title>
+</head>
+<body>
+
+<header>
+    <h1>CineByte</h1>
+    <p>Bilheteria online: escolha o filme, a sala e garanta o seu ingresso.</p>
+    <button type="button" id="btn-tema">Mudar para tema claro</button>
+</header>
+
+<main>
+
+    <section aria-labelledby="titulo-form">
+
+        <h2 id="titulo-form">Novo ingresso</h2>
+
+        <form id="form-pedido">
+
+            <div class="campo">
+                <label for="nome">Nome do cliente</label>
+                <input type="text" id="nome">
+            </div>
+
+            <div class="campo">
+                <label for="telefone">Telefone (opcional)</label>
+                <input type="tel" id="telefone">
+            </div>
+
+            <div class="campo">
+                <label for="filme">Filme</label>
+                <select name="filme" id="filme">
+                    <option value="">Selecione</option>
+                    <option value="Rastro de Neon" data-preco="20">Rastro de Neon (R$ 20,00)</option>
+                    <option value="O Farol Vermelho" data-preco="22">O Farol Vermelho (R$ 22,00)</option>
+                    <option value="Sertão Espacial" data-preco="24">Sertão Espacial (R$ 24,00)</option>
+                    <option value="Pequenos Heróis" data-preco="18">Pequenos Heróis (R$ 18,00)</option>
+                </select>
+            </div>
+
+            <fieldset>
+                <legend>Tipo de sala</legend>
+
+                <input type="radio" name="sala" id="sala-2d" value="2D" data-preco="0">
+                <label for="sala-2d">2D (R$ 0,00)</label>
+
+                <input type="radio" name="sala" id="sala-3d" value="3D" data-preco="8">
+                <label for="sala-3d">3D (R$ 8,00)</label>
+
+                <input type="radio" name="sala" id="sala-vip" value="VIP" data-preco="15">
+                <label for="sala-vip">VIP (R$ 15,00)</label>
+            </fieldset>
+
+            <div class="campo">
+                <label for="quantidade">Quantidade de ingressos</label>
+                <input type="number" id="quantidade" min="1" max="10" value="1">
+            </div>
+
+            <fieldset>
+                <legend>Extras (por ingresso)</legend>
+
+                <div class="extras">
+                    <div>
+                        <input type="checkbox" name="extra" id="pipoca" value="pipoca" data-preco="10">
+                        <label for="pipoca">Pipoca (R$ 10,00)</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" name="extra" id="refrigerante" value="refrigerante" data-preco="7">
+                        <label for="refrigerante">Refrigerante (R$ 7,00)</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" name="extra" id="chocolate" value="chocolate" data-preco="6">
+                        <label for="chocolate">Chocolate (R$ 6,00)</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" name="extra" id="nachos" value="nachos" data-preco="9">
+                        <label for="nachos">Nachos (R$ 9,00)</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" name="extra" id="combo-duplo" value="combo duplo" data-preco="18">
+                        <label for="combo-duplo">Combo duplo (R$ 18,00)</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="campo">
+                <label for="empolgacao">Empolgação com o filme (0 a 5)</label>
+                <input type="range" id="empolgacao" min="0" max="5" value="0">
+                <span id="valor-empolgacao">0</span>
+            </div>
+
+            <fieldset>
+                <legend>Retirada do ingresso</legend>
+
+                <input type="radio" id="retirada-bilheteria" name="retirada" value="bilheteria">
+                <label for="retirada-bilheteria">Retirar na bilheteria</label>
+
+                <input type="radio" id="retirada-eticket" name="retirada" value="e-ticket no celular">
+                <label for="retirada-eticket">E-ticket no celular</label>
+            </fieldset>
+
+            <div class="campo">
+                <label for="data">Data da sessão</label>
+                <input type="date" id="data">
+            </div>
+
+            <div class="campo">
+                <label for="horario">Horário da sessão (10:00 às 23:00)</label>
+                <input type="time" id="horario">
+            </div>
+
+            <div class="campo">
+                <label for="cupom">Cupom de desconto (opcional)</label>
+                <input type="text" id="cupom" placeholder="Ex.: CINE10">
+            </div>
+
+            <div class="campo">
+                <label for="observacoes">Observações (opcional)</label>
+                <textarea id="observacoes" rows="3"></textarea>
+            </div>
+
+            <p id="previa" aria-live="polite"></p>
+
+            <div class="botoes">
+                <button type="button" id="btn-adicionar">Adicionar ingresso</button>
+                <button type="reset">Limpar</button>
+            </div>
+
+        </form>
+
+        <div id="mensagens" role="alert"></div>
+
+    </section>
+
+    <section aria-labelledby="titulo-lista">
+
+        <h2 id="titulo-lista">Ingressos registrados</h2>
+
+        <div id="painel">
+            <h3>Resumo</h3>
+            <p id="painel-salas"></p>
+            <p id="painel-filme"></p>
+            <p id="painel-ticket"></p>
+        </div>
+
+        <div class="filtros">
+            <div>
+                <label for="busca">Buscar por nome</label>
+                <input type="text" id="busca" placeholder="Nome do cliente">
+            </div>
+
+            <div>
+                <label for="filtro-sala">Filtrar por sala</label>
+                <select id="filtro-sala">
+                    <option value="">Todas</option>
+                    <option value="2D">2D</option>
+                    <option value="3D">3D</option>
+                    <option value="VIP">VIP</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="ordenar">Ordenar por</label>
+                <select id="ordenar">
+                    <option value="inclusao">Ordem de inclusão</option>
+                    <option value="valor">Maior valor</option>
+                    <option value="sessao">Data e horário</option>
+                    <option value="nome">Nome (A a Z)</option>
+                </select>
+            </div>
+        </div>
+
+        <p id="contador"></p>
+
+        <div id="lista-pedidos"></div>
+
+        <p id="sem-resultado" hidden>Nenhum ingresso encontrado com esse filtro.</p>
+
+        <p id="total-geral"></p>
+
+    </section>
+
+</main>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caixa">
+        <h2 id="modal-titulo">Remover ingresso?</h2>
+        <p id="modal-texto"></p>
+        <div class="botoes">
+            <button type="button" id="modal-confirmar">Remover</button>
+            <button type="button" id="modal-cancelar">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
